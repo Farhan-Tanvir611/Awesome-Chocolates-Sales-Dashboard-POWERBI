@@ -1,43 +1,53 @@
-# Awesome Chocolates Sales & Shipment Analytics Dashboard (Power BI)
+# Awesome Chocolates Sales & Shipment Dashboard (Power BI)
 
 ## 📌 Project Overview
-An interactive end-to-end Power BI dashboard analyzing **34.0M in total sales**, **2M boxes sold**, **6K shipments**, and **$21M in total profit** across multiple product categories, countries, and sales representatives.
+An interactive Power BI data visualization project built using the **Awesome Chocolates** dataset (sourced from Chandoo.org). The dashboard allows users to dynamically explore sales, profit, costs, box volume, and shipment counts across product categories, geographic regions, and individual sales representatives.
 
 ---
 
 ## 📊 Dashboard Preview
 ![Awesome Chocolates Dashboard](dashboard-preview.png)
-*(Note: Replace `dashboard-preview.png` with the exact filename of your uploaded screenshot)*
+*(Replace `dashboard-preview.png` with the exact filename of the screenshot you upload to GitHub)*
 
 ---
 
-## 💡 Key Business Insights
-* **Overall Performance:** Achieved **$34.0M** in sales and **$21M** in profit, maintaining a **60.3%** overall profit margin against the **60.0%** target.
-* **Salesperson Leaderboard:** Tracked individual sales, profit, profit margin data bars, and low-box shipment percentages (`LBS %`), with **Husein Augar** leading total sales at **1,473.1K**.
-* **Shipment Distribution:** Analyzed total shipments across binned box quantities, identifying an overall **10.21%** low-box shipment rate against a **10.00%** benchmark.
-* **Category & Regional Filtering:** Interactive left-panel slicers enable instant filtering across product types (*Bars, Bites, Other*) and six key markets (*Australia, Canada, India, New Zealand, UK, USA*).
+## 🗂️ Dataset & Data Model (Star Schema)
+Imported multiple structured Excel tables in one go from a single workbook to build a clean **Star Schema** data model:
+
+* **Fact Table (`shipments`):** Contains transactional records including `Sales Person`, `Geography`, `Product`, `Date`, `Sales`, and `Boxes`.
+* **Dimension Tables:**
+  * `products`: `Product`, `Category` (*Bars, Bites, Other*), and `Cost per box`.
+  * `locations`: `Geo` (Country) and `Region` (*APAC, Americas, Europe*).
+  * `people`: `Sales person`, `Team` (*Yummies, Delish, Jucies, Tempo*), and profile `Picture` URLs.
+  * `calendar`: Continuous date table for time-intelligence calculations.
+* **Dedicated Calculation & Parameter Tables:**
+  * `_Measures`: Centralized measure table holding 19 custom DAX measures (`Total Sales`, `Total Profit`, `Total Costs`, `Total Boxes`, `Total Shipments`, `Profit %`, `Profit Target`, `LBS %`, `Latest Date`, MoM comparisons, etc.).
+  * `Measure Selector`: Field parameter table enabling dynamic metric switching across visuals.
 
 ---
 
-## 🛠️ DAX Functions & Technical Skills Applied
-
-### DAX Functions Learned
-* **Time Intelligence:** `LASTDATE`, `FIRSTDATE`, `EDATE` (used for month-over-month comparisons and dynamic date tracking)
-* **Filter & Context Modification:** `CALCULATE`, `RELATED`
-* **Logical & Safe Math Functions:** `IF`, `DIVIDE`
-* **Code Optimization:** `VAR` + `RETURN` for clean, readable, and efficient measure calculations
-
-### Power BI Features & Visual Techniques
-* **Dynamic Measure Selector:** Built field parameters and dynamic visuals driven by slicers (*Sales, Boxes, Shipments, Costs, Profit*).
-* **Bookmark & Selection Pane Navigation:** Created seamless interactive view switches using bookmarks and selection groups.
-* **Modern KPI Cards & Gauges:** Designed new KPI cards with reference values (MoM % change) and custom formatting, alongside target-driven gauge visuals.
-* **Advanced Table Formatting:** Embedded salesperson profile images directly into tables, applied conditional data bars for `Profit %`, and created custom status icons driven by an `IF`-based performance indicator column.
-* **Data Grouping & Exploration:** Created custom data bins for shipment distribution analysis, added zoom sliders on charts for granular exploration, and designed custom report tooltips.
-* **Data Modeling & UI Design:** Imported and modeled multiple relational tables from a single Excel workbook and designed a clean, high-contrast left navigation panel with custom icons and slicers.
+## 🛠️ DAX Functions Learned & Used
+* **Time Intelligence:** `LASTDATE`, `FIRSTDATE`, `EDATE` (used to calculate `Latest Date`, previous month metrics, and Month-over-Month percentage changes)
+* **Filter & Relationship Context:** `CALCULATE`, `RELATED` (used to pull `Cost per box` from the `products` table into shipment calculations)
+* **Logical & Safe Math:** `IF`, `DIVIDE` (used for `Profit %`, `LBS %`, and dynamic target indicator logic)
+* **Variables & Clean Syntax:** `VAR` + `RETURN`
 
 ---
 
-## 🚀 How to Use This Project
+## 🎨 Power BI Features & Visual Techniques Built
+* **Dynamic Visuals via Field Parameters:** Configured the `Measure Selector` slicer so users can dynamically switch chart metrics (*Sales, Boxes, Shipments, Costs, Profit*).
+* **Bookmark & Selection Pane Navigation:** Built interactive view-switching controls using bookmarks and selection groups.
+* **Modern KPI Cards & Target Gauges:** Used new KPI cards with reference values (MoM % change) and custom formatting, paired with gauge visuals featuring target thresholds (`Profit Target`).
+* **Interactive Table Enhancements:**
+  * Rendered salesperson profile images directly in table rows using web image URLs.
+  * Created conditional status icons based on a custom performance indicator column built with `IF`.
+  * Added conditional data bars for `Profit %`.
+* **Data Binning & Granular Exploration:** Created custom bins for shipment volume analysis, enabled chart zoom sliders, and designed custom hover tooltips.
+* **UI & Layout Design:** Built a clean, high-contrast left-panel slicer navigation layout enhanced with custom icons.
+
+---
+
+## 🚀 How to View the Dashboard
 1. Download the `.pbix` file from this repository.
 2. Open it in **Power BI Desktop** (free download from Microsoft).
-3. Use the left-hand category/country slicers and the top **Measure Selector** buttons to explore the metrics interactively.
+3. Use the left-panel slicers and top `Measure Selector` buttons to interact with the visuals.
